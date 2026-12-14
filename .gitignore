@@ -1,4 +1,6 @@
 *.csv
+!examples/*.csv
+!templates/*.csv
 .env
 __pycache__/
 .DS_Store

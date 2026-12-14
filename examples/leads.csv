@@ -1,0 +1,6 @@
+company,contact,email,country,source,stage,next_follow_up
+Acme Trading,Alice Example,alice@acme.example,US,website,new,2026-12-20
+Acme Trading,Alice Example,ALICE@acme.example,US,marketplace,new,2026-12-20
+Acme Trading,Bob Example,bob@acme.example,US,website,new,2026-12-21
+Globex GmbH,Carol Example,carol@globex.example,DE,referral,contacted,2026-12-22
+No Email Co,Dan Example,,GB,website,new,2026-12-23
