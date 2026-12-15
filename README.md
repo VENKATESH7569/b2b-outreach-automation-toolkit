@@ -27,6 +27,11 @@ independent-site SEO checklists.
 - `templates/seo-checklist.md` — pre-publish SEO checklist for product pages.
 - `scripts/csv_dedupe.py` — deduplicate a lead CSV by email address, or
   by email domain with `--by domain`, with a dry-run report.
+  Use `--report removed.csv` to save the original dropped rows separately.
+  Keep that file private like the input. Dry runs write neither file.
+  `--validate-email` flags blank fields and common format mistakes by
+  record number (first data row is 1) on stderr. It does not check delivery
+  or change which rows are kept.
 - `examples/leads.csv` — fictional sample data to try the script on.
 
 ## Principles

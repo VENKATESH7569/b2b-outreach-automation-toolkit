@@ -21,6 +21,41 @@ def run(csv_text, *extra):
         return proc, rows
 
 
+class AuditTests(unittest.TestCase):
+    def test_report_preserves_removed_rows_and_order(self):
+        data = 'email,name\nA@x.example,One\na@x.example,"Two, Jr"\nb@x.example,Three\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "removed.csv"
+            proc, rows = run(data, "--by", "domain", "--report", str(report))
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual([row["name"] for row in rows], ["One"])
+            with report.open(newline="", encoding="utf-8") as handle:
+                self.assertEqual([row["name"] for row in csv.DictReader(handle)],
+                                 ["Two, Jr", "Three"])
+
+    def test_preview_and_report_collision_do_not_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "result.csv"
+            proc, _ = run("email\n", "--report", str(path), "--dry-run")
+            self.assertEqual(proc.returncode, 0)
+            self.assertFalse(path.exists())
+            proc, _ = run("email\n", "--report", str(path), "--out", str(path))
+            self.assertEqual(proc.returncode, 2)
+            self.assertFalse(path.exists())
+
+    def test_validation_is_opt_in_and_does_not_print_addresses(self):
+        data = "email,name\nvalid@x.example,A\nbad@@x.example,B\n,C\n"
+        plain, kept = run(data)
+        proc, rows = run(data, "--validate-email")
+        self.assertEqual(proc.returncode, 0)
+        self.assertEqual(rows, kept)
+        self.assertNotIn("check email", plain.stderr)
+        self.assertNotIn("@", proc.stderr)
+        self.assertNotIn("record 1", proc.stderr)
+        self.assertIn("record 2", proc.stderr)
+        self.assertIn("record 3", proc.stderr)
+
+
 class DedupeByEmail(unittest.TestCase):
     def test_case_insensitive_duplicate_removed(self):
         proc, rows = run("email,name\na@x.example,A\nA@x.example,A2\nb@y.example,B\n")
