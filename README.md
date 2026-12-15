@@ -1,5 +1,7 @@
 # B2B Outreach Automation Toolkit
 
+English | [简体中文](README.zh-CN.md)
+
 [![tests](https://github.com/poalrleo/b2b-outreach-automation-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/poalrleo/b2b-outreach-automation-toolkit/actions/workflows/tests.yml)
 
 Open-source templates and small utilities for small B2B export teams that
